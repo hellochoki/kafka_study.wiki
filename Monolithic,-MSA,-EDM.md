@@ -24,5 +24,17 @@ UI, Business, Data Access 계층을 하나의 프로젝트에 모두 구성하�
 - 통합테스트/ 모니터링이 어렵고 트랜잭션 전략에 추가적인 고민이 필요
 
 
-# EDA
-Event Driven + MSA 
+# EDM
+- Event Driven + MSA 
+- 분산 시스템에서 비동기 통신 방식으로 이벤트를 발행/구독하는 아키텍쳐
+
+### Event : 시스템의 내부나 외부에서 유발된 시스템 상태의 중요한 변화 또는 의미 있는 사건
+
+### 통신 방식
+1. 동기 통신 : (RESTful API를 비롯한) API를 통한 요청-응답 방식 (peer to peer)
+2. 비동기 통신 : Event Channel(Message Broker, Kafka)를 통한 pub/sub 방식
+
+### 특징
+1. 비동기 통신 사용 - 각 Micro Service 간 느슨한 결합도(Loosely Coupled) 유지 가능
+2. EDM에서 발생한 이벤트는 이벤트 스토어에 저장(이벤트 로그)
+3. Transaction Management: Retry, Rollback -> Eventual Consistency 
